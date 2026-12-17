@@ -1,0 +1,567 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>التسجيل في دورات معهد مسقط</title>
+<meta name="claude:search" content="صفحة تسجيل في دورات معهد مسقط للعلوم الإدارية: تصفّح الدورات حسب المجال، ومنها برامج طلاب المدارس، ثم املأ نموذج التسجيل ليتجهّز طلبك كرسالة واتساب. فيها مساحة إعلانات متحركة لبرامج الطلاب، وملخص للطلب والرسوم. تصميم كحلي وأصفر باتجاه من اليمين لليسار.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
+<style>
+/* Layout: navy hero band → facts strip → filterable course grid → group offer → 3 steps → form + WhatsApp hand-off → footer. RTL throughout. */
+:root{
+  --navy:#00205B; --navy-deep:#001640; --navy-soft:#1F3F7A;
+  --gold:#B8954A; --gold-text:#8A6A2A; --yellow:#FEDD5F;
+  --bg:#FFFFFF; --surface:#F3F5F9; --card:#FFFFFF; --line:#DDE2EA;
+  --ink:#14213D; --muted:#4A5570; --on-navy:#FFFFFF; --on-navy-muted:#C9D3E6;
+  --heading:#00205B; --ok:#1B7F4B; --err:#B3261E;
+  --font:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1220; --surface:#111B2E; --card:#14203A; --line:#24324F;
+  --ink:#E6EBF4; --muted:#A8B3C7; --heading:#FFFFFF; --gold-text:#D9B872; --ok:#5BC48A; --err:#F2827A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1220; --surface:#111B2E; --card:#14203A; --line:#24324F;
+  --ink:#E6EBF4; --muted:#A8B3C7; --heading:#FFFFFF; --gold-text:#D9B872; --ok:#5BC48A; --err:#F2827A; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.7;direction:rtl}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-weight:800;line-height:1.3;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);color:var(--heading)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:700 1rem/1 var(--font);padding:.95rem 1.4rem;border-radius:12px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-yellow{background:var(--yellow);color:var(--navy)}
+.btn-ghost{background:transparent;color:var(--on-navy);border-color:rgba(255,255,255,.45)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-outline{background:transparent;color:var(--heading);border-color:var(--line)}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--gold);border-radius:14px;padding:6px 12px;text-decoration:none}
+.logo svg{flex:none}
+.logo .rule{width:2px;align-self:stretch;background:var(--gold)}
+.logo b{display:block;color:#00205B;font-weight:800;font-size:.95rem;line-height:1.2}
+.logo small{display:block;color:#00205B;font-size:.55rem;letter-spacing:.06em;font-weight:700;direction:ltr;text-align:right}
+header .btn{padding:.7rem 1.1rem;font-size:.95rem}
+
+/* hero */
+.hero{background:var(--navy);color:var(--on-navy);position:relative;overflow:hidden}
+.hero .wrap{padding-block:56px 64px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;position:relative}
+.hero::after{content:"";position:absolute;inset:auto -120px -160px auto;width:420px;height:420px;border-radius:50%;background:var(--navy-soft);opacity:.55}
+.hero::before{content:"";position:absolute;top:-90px;left:-90px;width:260px;height:260px;border-radius:50%;border:40px solid var(--navy-deep)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--navy);font-weight:800;font-size:.9rem;padding:.35rem .9rem;border-radius:999px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--navy);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);margin:18px 0 14px}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero p.lead{color:var(--on-navy-muted);font-size:1.12rem;max-width:58ch;margin:0 0 26px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.datecard{background:#fff;color:#00205B;border-radius:22px;border:2px solid var(--gold);padding:24px;display:grid;gap:14px;position:relative;z-index:1}
+.datecard .lbl{font-size:.85rem;color:#8A6A2A;font-weight:700;letter-spacing:.02em}
+.datecard .range{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;line-height:1.3}
+.datecard .range span{flex:1;background:#F3F5F9;border-radius:12px;padding:10px;text-align:center}
+.datecard .range span small{display:block;font-size:.8rem;font-weight:600;color:#4A5570}
+.datecard ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-weight:700;font-size:.98rem}
+.datecard li{display:flex;gap:10px;align-items:center}
+.datecard li::before{content:"";width:10px;height:10px;border-radius:3px;background:#FEDD5F;outline:2px solid #00205B;flex:none}
+
+/* facts */
+.facts{background:var(--surface);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-block:22px}
+.fact{display:flex;gap:12px;align-items:center}
+.fact .ic{width:44px;height:44px;border-radius:50%;background:var(--navy);display:grid;place-items:center;flex:none}
+.fact b{display:block;color:var(--heading);font-size:1rem;line-height:1.3}
+.fact span{font-size:.88rem;color:var(--muted)}
+
+section.block{padding-block:64px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px}
+.head p{margin:6px 0 0;color:var(--muted)}
+.eyebrow{color:var(--gold-text);font-weight:800;font-size:.9rem;letter-spacing:.03em}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:700 .92rem var(--font);padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.filters button span{opacity:.7;font-weight:600}
+
+/* course cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.course{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.course .tag{align-self:flex-start;font-size:.8rem;font-weight:800;color:var(--gold-text);background:var(--surface);border-radius:8px;padding:.15rem .6rem}
+.course h3{font-size:1.2rem;color:var(--heading)}
+.course h3 small{display:block;font-size:.85rem;font-weight:700;color:var(--muted);direction:ltr;text-align:right;margin-top:2px}
+.course .by{font-size:.92rem;color:var(--muted);margin:0}
+.course .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.course .meta span{background:var(--surface);border-radius:10px;padding:.3rem .7rem;font-size:.88rem;font-weight:700}
+.course .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding-top:12px}
+.price{font-weight:900;font-size:1.5rem;color:var(--heading);font-variant-numeric:tabular-nums;line-height:1}
+.price small{font-size:.85rem;font-weight:700;color:var(--muted)}
+.course .actions{display:flex;gap:8px;align-items:center}
+.course .btn{padding:.65rem 1rem;font-size:.92rem}
+.course a.ig{font-size:.85rem;color:var(--muted);font-weight:700}
+.note{margin-top:18px;color:var(--muted);font-size:.95rem}
+
+/* offer */
+.offer{background:var(--navy);color:#fff;border-radius:24px;padding:32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;position:relative;overflow:hidden}
+.offer::after{content:"";position:absolute;left:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:var(--navy-soft)}
+.offer h2{color:#fff}
+.offer h2 em{font-style:normal;color:var(--yellow)}
+.offer p{color:var(--on-navy-muted);margin:8px 0 0;max-width:60ch}
+.offer .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.offer .chips span{border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:.3rem .9rem;font-weight:700;font-size:.9rem}
+.offer .btn{position:relative;z-index:1}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{background:var(--surface);border-radius:18px;padding:22px;display:grid;gap:6px}
+.step .n{width:42px;height:42px;border-radius:50%;background:var(--yellow);color:var(--navy);font-weight:900;font-size:1.2rem;display:grid;place-items:center}
+.step h3{font-size:1.15rem;color:var(--heading)}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* form */
+.formwrap{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+form.reg{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+label,.legend{font-weight:700;font-size:.95rem;color:var(--heading)}
+label .opt{font-weight:600;color:var(--muted);font-size:.82rem}
+input,select,textarea{font:600 1rem var(--font);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:.75rem .9rem;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--navy-soft);outline:none;box-shadow:0 0 0 3px rgba(254,221,95,.55)}
+textarea{min-height:84px;resize:vertical}
+input[type="tel"]{direction:ltr;text-align:right}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:12px;padding:.55rem .9rem;cursor:pointer;font-weight:700;color:var(--ink)}
+.seg input{width:auto;accent-color:var(--navy)}
+.seg label:has(input:checked){border-color:var(--navy);background:var(--surface)}
+.err{color:var(--err);font-size:.85rem;font-weight:700;min-height:0}
+.privacy{grid-column:1/-1;font-size:.85rem;color:var(--muted);margin:0}
+form .submit{grid-column:1/-1;font-size:1.08rem;padding:1.05rem}
+
+aside.summary{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);background:var(--surface);border-radius:22px;padding:22px;display:grid;gap:14px}
+aside h3{font-size:1.1rem;color:var(--heading)}
+.sumrow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px;font-size:.95rem}
+.sumrow span:first-child{color:var(--muted)}
+.sumrow span:last-child{font-weight:800;text-align:left}
+.pay{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;font-size:.92rem;color:var(--muted)}
+.pay b{color:var(--heading)}
+.numbox{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px}
+.numbox button{flex:none;white-space:nowrap}
+.ad .price small{color:var(--on-navy-muted)}
+footer a[dir]{unicode-bidi:isolate;white-space:nowrap}
+.numbox b{display:block;text-align:right;unicode-bidi:isolate;font-size:1.35rem;letter-spacing:.04em;direction:ltr;font-variant-numeric:tabular-nums}
+.numbox button{font:700 .85rem var(--font);background:var(--yellow);color:var(--navy);border:0;border-radius:10px;padding:.45rem .8rem;cursor:pointer}
+
+.done{grid-column:1/-1;background:var(--surface);border:2px solid var(--ok);border-radius:18px;padding:20px;display:grid;gap:12px}
+.done h3{color:var(--ok);font-size:1.15rem}
+.done pre{white-space:pre-wrap;font:600 .92rem/1.7 var(--font);background:var(--card);border-radius:12px;padding:12px;margin:0;max-height:240px;overflow:auto;border:1px solid var(--line)}
+.done .row{display:flex;flex-wrap:wrap;gap:10px}
+.wa{background:#1F9D55;color:#fff}
+
+/* ads space: student programs */
+.ads{background:var(--surface);border-bottom:1px solid var(--line)}
+.ads .wrap{padding-block:48px}
+.adnav{display:flex;gap:8px}
+.adnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--heading);font:800 1.3rem var(--font);cursor:pointer}
+.adrail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;min-width:0}
+.ad{flex:0 0 min(300px,84%);scroll-snap-align:start;background:var(--navy);color:#fff;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0;position:relative;overflow:hidden}
+.ad::after{content:"";position:absolute;left:-40px;bottom:-40px;width:120px;height:120px;border-radius:26px;transform:rotate(45deg);background:var(--navy-soft)}
+.ad .aud{align-self:flex-start;background:var(--yellow);color:var(--navy);font-weight:800;font-size:.82rem;border-radius:999px;padding:.2rem .75rem}
+.ad h3{font-size:1.2rem;color:#fff}
+.ad p{margin:0;color:var(--on-navy-muted);font-size:.92rem}
+.ad .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;position:relative;z-index:1}
+.ad .price{color:var(--yellow)}
+.ad .btn{padding:.6rem 1rem;font-size:.92rem}
+footer{background:var(--navy-deep);color:var(--on-navy-muted);margin-top:24px}
+footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:18px 32px;justify-content:space-between;align-items:center}
+footer b{color:#fff}
+footer a{color:var(--yellow);text-decoration:none;font-weight:700}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding-block:40px 48px}
+  .facts .wrap{grid-template-columns:1fr 1fr}
+  .formwrap{grid-template-columns:1fr}
+  aside.summary{position:static}
+  .offer{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .steps{grid-template-columns:1fr}
+  form.reg{grid-template-columns:1fr;padding:18px}
+  .grid{grid-template-columns:1fr}
+  .logo small{display:none}
+  .facts .wrap{grid-template-columns:1fr}
+  header .btn{padding:.6rem .9rem}
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="معهد مسقط للعلوم الإدارية">
+      <svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true"><path d="M14 1 L27 5 V15 C27 23 21 28.5 14 31 C7 28.5 1 23 1 15 V5 Z" fill="#00205B"/><path d="M14 7 C16 10 17 12 14 15 C11 12 12 10 14 7Z" fill="#FEDD5F"/><path d="M7 18 H21 V20 H7Z M8 22 H20 V24 H8Z" fill="#B8954A"/></svg>
+      <span class="rule"></span>
+      <span><b>معهد مسقط للعلوم الإدارية</b><small>MUSCAT INSTITUTE OF ADMINISTRATION</small></span>
+    </a>
+    <a class="btn btn-yellow" href="#register">سجّل الآن</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill"><i></i>التسجيل مفتوح · المقاعد محدودة</span>
+      <h1>دورات معتمدة تبني مهاراتك <em>للعمل من اليوم</em></h1>
+      <p class="lead">16 دورة في الأمن السيبراني والشبكات والذكاء الاصطناعي والتصميم والتطوير الإداري والمهارات الأساسية لسوق العمل، بتقديم نخبة من المدربين العُمانيين، وشهادة معتمدة من وزارة التعليم. اختر دورتك وأرسل طلبك عبر واتساب في دقيقة.</p>
+      <div class="ctas">
+        <a class="btn btn-yellow" href="#register">احجز مقعدك</a>
+        <a class="btn btn-ghost" href="#courses">تصفّح الدورات</a>
+      </div>
+    </div>
+    <div class="datecard" aria-label="موعد الدورات">
+      <div class="lbl">فترة انعقاد الدورات</div>
+      <div class="range"><span><small>من</small>3 يناير 2027</span><span><small>إلى</small>31 يناير 2027</span></div>
+      <ul>
+        <li>التسجيل مفتوح لمدة شهر</li>
+        <li>خصم خاص للمجموعات والجهات الحكومية</li>
+        <li>مسقط (بوشر) ونزوى</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FEDD5F" stroke-width="2"><path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><div><b>شهادة معتمدة</b><span>من وزارة التعليم</span></div></div>
+    <div class="fact"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FEDD5F" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span><div><b>منذ 1987</b><span>أكثر من 40 عامًا في التدريب</span></div></div>
+    <div class="fact"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FEDD5F" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M15 14.6c2.8 0 5 1.8 6 5.4"/></svg></span><div><b>خصم للمجموعات</b><span>وسعر خاص للجهات الحكومية</span></div></div>
+    <div class="fact"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FEDD5F" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>مسقط (بوشر) ونزوى</b><span>تدريب حضوري وعملي</span></div></div>
+  </div>
+</div>
+
+<section class="ads" id="ads" aria-label="مساحة الإعلانات">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">جديد · برامج طلاب المدارس</div><h2>برامج الإجازة لطلاب المدارس</h2><p>فترة الانعقاد: 3 – 31 يناير 2027 · مسقط (بوشر) ونزوى · 35 ر.ع للبرنامج · يومان في الأسبوع، ساعة لكل جلسة</p></div>
+      <div class="adnav"><button type="button" id="adprev" aria-label="الإعلان السابق">›</button><button type="button" id="adnext" aria-label="الإعلان التالي">‹</button></div>
+    </div>
+    <div class="adrail" id="adrail"></div>
+    <p class="note">من يسجّل في البرامج الثلاثة معًا (القواعد وبناء المحادثة، اللغة العربية، الذكاء الاصطناعي) يختار فترة صباحية 9–12 أو مسائية 5–8، بإجمالي 105 ر.ع.</p>
+    <p class="note">أيام التدريب في بوشر لدورات اللغة الإنجليزية (القواعد وبناء المحادثة) واللغة العربية ومهارات الحاسب الآلي: الاثنين والأربعاء.</p>
+  </div>
+</section>
+
+<section class="block" id="courses">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">الدورات القادمة</div><h2>اختر الدورة المناسبة لك</h2><p>الدورات المعلنة على حساب المعهد في إنستجرام @mia.edu.om</p></div>
+      <div class="filters" role="group" aria-label="تصفية الدورات" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">يصلك جدول الدورة وموعد بدايتها على واتساب بعد التسجيل.</p>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="offer">
+      <div>
+        <div class="eyebrow" style="color:var(--yellow)">عرض الحملة</div>
+        <h2>سجّل مع زملائك واحصل على <em>خصم المجموعات</em></h2>
+        <p>سعر خاص للمجموعات والجهات الحكومية على جميع الدورات. اختر «مجموعة» أو «جهة حكومية» في نموذج التسجيل، ونرسل لك السعر النهائي على واتساب.</p>
+        <div class="chips"><span>مقاعد محدودة</span><span>التسجيل مفتوح لمدة شهر</span><span>تبدأ الدورات 3 يناير</span></div>
+      </div>
+      <a class="btn btn-yellow" href="#register" data-type="group">سجّل كمجموعة</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><div class="eyebrow">كيف تحجز مقعدك</div><h2>ثلاث خطوات للتسجيل</h2></div></div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>التسجيل</h3><p>املأ النموذج وأرسله عبر واتساب: برامج طلاب المدارس إلى 97333888، والدورات العامة إلى 92121090.</p></div>
+      <div class="step"><span class="n">2</span><h3>الدفع</h3><p>نرسل لك بيانات التحويل على واتساب، وترسل صورة الإيصال في المحادثة نفسها.</p></div>
+      <div class="step"><span class="n">3</span><h3>التأكيد</h3><p>نؤكد مقعدك ونرسل لك جدول الدورة وموعد البداية.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="register" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><div class="eyebrow">نموذج التسجيل</div><h2>احجز مقعدك الآن</h2><p>تُستخدم بياناتك للتواصل بشأن الدورة فقط.</p></div></div>
+    <div class="formwrap">
+      <form class="reg" id="form" novalidate>
+        <div class="field full">
+          <label for="course">الدورة</label>
+          <select id="course" required></select>
+          <div class="err" id="e-course"></div>
+        </div>
+        <div class="field">
+          <label for="name" id="name-l">الاسم الكامل</label>
+          <input id="name" autocomplete="name" required>
+          <div class="err" id="e-name"></div>
+        </div>
+        <div class="field">
+          <label for="phone" id="phone-l">رقم الهاتف</label>
+          <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="9xxxxxxx" required>
+          <div class="err" id="e-phone"></div>
+        </div>
+        <div class="field">
+          <label for="email">البريد الإلكتروني <span class="opt">(اختياري)</span></label>
+          <input id="email" type="email" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="wilaya">الولاية</label>
+          <select id="wilaya" required>
+            <option value="">اختر الولاية</option>
+            <option>مسقط</option><option>مطرح</option><option>بوشر</option><option>السيب</option><option>العامرات</option><option>قريات</option>
+            <option>صحار</option><option>صلالة</option><option>نزوى</option><option>صور</option><option>الرستاق</option><option>بركاء</option><option>عبري</option><option>البريمي</option><option>إبراء</option><option>المصنعة</option><option>ولاية أخرى</option>
+          </select>
+          <div class="err" id="e-wilaya"></div>
+        </div>
+        <div class="field" id="f-branch">
+          <label for="branch">مكان انعقاد الدورة</label>
+          <select id="branch" required><option value="">اختر المكان</option><option>مسقط (بوشر)</option><option>نزوى</option></select>
+          <div class="err" id="e-branch"></div>
+        </div>
+        <div class="field" id="f-grade" hidden>
+          <label for="grade">الصف الدراسي</label>
+          <select id="grade"><option value="">اختر الصف</option><option>الصف الأول</option><option>الصف الثاني</option><option>الصف الثالث</option><option>الصف الرابع</option><option>الصف الخامس</option><option>الصف السادس</option><option>الصف السابع</option><option>الصف الثامن</option><option>الصف التاسع</option><option>الصف العاشر</option><option>الصف الحادي عشر</option><option>الصف الثاني عشر</option></select>
+          <div class="err" id="e-grade"></div>
+        </div>
+        <div class="field" id="f-guardian" hidden>
+          <label for="guardian">اسم ولي الأمر</label>
+          <input id="guardian" autocomplete="name">
+          <div class="err" id="e-guardian"></div>
+        </div>
+        <div class="field full" id="f-period" hidden>
+          <label for="period">التسجيل في البرامج الثلاثة</label>
+          <select id="period"><option value="single">هذا البرنامج فقط (الموعد يصلك على واتساب)</option><option value="am">البرامج الثلاثة – الفترة الصباحية 9–12 (105 ر.ع)</option><option value="pm">البرامج الثلاثة – الفترة المسائية 5–8 (105 ر.ع)</option></select>
+        </div>
+        <div class="field full">
+          <span class="legend" id="type-l">نوع التسجيل</span>
+          <div class="seg" role="radiogroup" aria-labelledby="type-l">
+            <label><input type="radio" name="type" id="t-ind" value="فردي" checked>فردي</label>
+            <label><input type="radio" name="type" id="t-grp" value="مجموعة">مجموعة (خصم)</label>
+            <label><input type="radio" name="type" id="t-gov" value="جهة حكومية">جهة حكومية</label>
+          </div>
+        </div>
+        <div class="field" id="f-count" hidden>
+          <label for="count">عدد المشاركين</label>
+          <input id="count" type="number" min="2" max="200" inputmode="numeric" value="3">
+        </div>
+        <div class="field" id="f-org" hidden>
+          <label for="org">اسم الجهة <span class="opt">(اختياري للمجموعات)</span></label>
+          <input id="org">
+        </div>
+        <div class="field full">
+          <label for="notes">ملاحظات <span class="opt">(اختياري)</span></label>
+          <textarea id="notes" placeholder="مثال: أفضّل الفترة المسائية"></textarea>
+        </div>
+        <p class="privacy">بالضغط على الزر يُسجَّل طلبك لدى المعهد ويتجهّز كرسالة واتساب جاهزة. أرسلها من واتساب لتأكيد التسجيل.</p>
+        <button class="btn btn-navy submit" type="submit">جهّز طلب التسجيل عبر واتساب</button>
+        <div class="done" id="done" hidden>
+          <h3>طلبك جاهز. أكمل الإرسال من واتساب</h3>
+          <pre id="msg"></pre>
+          <div class="row">
+            <a class="btn wa" id="walink" href="https://wa.me/96892121090" target="_blank" rel="noopener">افتح واتساب وأرسل الطلب</a>
+            <button class="btn btn-outline" type="button" id="copymsg">نسخ نص الطلب</button>
+            <button class="btn btn-outline" type="button" id="edit">تعديل البيانات</button>
+          </div>
+          <p class="privacy" style="margin:0">إن لم يفتح واتساب، انسخ نص الطلب وأرسله إلى الرقم <span id="wanum">92121090</span>.</p>
+        </div>
+      </form>
+
+      <aside class="summary" aria-live="polite">
+        <h3>ملخص الطلب</h3>
+        <div class="sumrow"><span>الدورة</span><span id="s-course">لم تُختر بعد</span></div>
+        <div class="sumrow"><span>المدة</span><span id="s-dur">—</span></div>
+        <div class="sumrow"><span>الرسوم</span><span id="s-price">—</span></div>
+        <div class="sumrow"><span>نوع التسجيل</span><span id="s-type">فردي</span></div>
+        <div class="pay"><b>طريقة الدفع:</b> نرسل لك بيانات التحويل على واتساب بعد استلام طلبك. للمجموعات والجهات الحكومية نرسل السعر بعد الخصم.</div>
+        <div class="numbox"><span>معهد مسقط · برامج طلاب المدارس<br><b>9733 3888</b></span><button type="button" data-num="97333888">نسخ الرقم</button></div>
+        <div class="numbox"><span>فريق التكامل للتدريب · الدورات العامة<br><b>9212 1090</b></span><button type="button" data-num="92121090">نسخ الرقم</button></div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>معهد مسقط للعلوم الإدارية</b><br>بوشر – مسقط، سلطنة عُمان</div>
+    <div>معهد مسقط (برامج طلاب المدارس): <a href="https://wa.me/96897333888" target="_blank" rel="noopener" dir="ltr">+968 9733 3888</a><br>فريق التكامل للتدريب (الدورات العامة): <a href="https://wa.me/96892121090" target="_blank" rel="noopener" dir="ltr">+968 9212 1090</a></div>
+    <div>إنستجرام: <a href="https://www.instagram.com/mia.edu.om/" target="_blank" rel="noopener" dir="ltr">@mia.edu.om</a></div>
+  </div>
+</footer>
+
+<script>
+const WA = "96892121090";         // الدورات العامة – فريق التكامل للتدريب
+const WA_SCHOOL = "96897333888";  // برامج طلاب المدارس – معهد مسقط
+// رابط سكربت الدورات العامة: يحفظ في جدول «تسجيلات الدورات».
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxzsnhhmZ5Ga78A4Xdlpqwrb5-Z3-nTi4UmsvnO5n7t90OIwWkyrGzQV6elAOBajds9/exec";
+// رابط سكربت حجوزات الطلاب: يحفظ في جدول «اجازة شتاء المدارس».
+const SCHOOL_SHEET_URL = "https://script.google.com/macros/s/AKfycbwAq-dzET_ZmfoH09Mi5j58wkXDHhoUMYi3uMAmw527TtwnPj3c2qVnYF6frDmyvRyy/exec";
+const CATS = {school:"برامج طلاب المدارس", cyber:"الأمن السيبراني والشبكات", ai:"الذكاء الاصطناعي", design:"التصميم", dev:"التطوير الإداري والذاتي", basics:"المهارات الأساسية لسوق العمل"};
+const SCHOOL_NOTE = "3–31 يناير 2027 · مسقط (بوشر) ونزوى";
+const MW_NOTE = "3–31 يناير 2027 · بوشر: الاثنين والأربعاء · نزوى: الأيام تصلك على واتساب";
+const COURSES = [
+ {id:"s-grammar",cat:"school",three:true,t:"القواعد وبناء المحادثة",en:"English",aud:"طلاب المدارس",d:"4 أسابيع – يومان أسبوعيًا (8 ساعات)",p:35,cert:false,note:MW_NOTE,ig:""},
+ {id:"s-arabic",cat:"school",three:true,t:"اللغة العربية",en:"",aud:"طلاب المدارس",d:"شهر – يومان أسبوعيًا (8 ساعات)",p:35,cert:false,note:MW_NOTE,ig:""},
+ {id:"s-computer",cat:"school",only:"مسقط (بوشر)",t:"مهارات الحاسب الآلي",en:"",aud:"طلاب المدارس",d:"يومان أسبوعيًا – الاثنين والأربعاء",p:35,cert:false,note:"3–31 يناير 2027 · مسقط (بوشر)",ig:"https://www.instagram.com/p/DhCtYtdNn_a/"},
+ {id:"s-ai",cat:"school",three:true,t:"الذكاء الاصطناعي",en:"",aud:"طلاب المدارس",d:"شهر – يومان أسبوعيًا (8 ساعات)",p:35,cert:false,note:SCHOOL_NOTE,ig:""},
+ {id:"s-englishfun",cat:"school",t:"الإنجليزية بالمرح",en:"",aud:"الحلقة الأولى (الصفوف 1–4)",d:"4 أسابيع – يومان أسبوعيًا (8 ساعات)",p:35,cert:false,note:SCHOOL_NOTE,ig:""},
+ {id:"s-games",cat:"school",t:"صناعة الألعاب التعليمية بالذكاء الاصطناعي",en:"",aud:"الحلقة الثانية (الصفوف 5–10)",d:"4 أسابيع – يومان أسبوعيًا (8 ساعات)",p:35,cert:false,note:SCHOOL_NOTE,ig:""},
+ {id:"s-leader",cat:"school",t:"القائد الصغير وصناعة الخطاب الجماهيري",en:"",aud:"الحلقة الثانية (الصفوف 5–10)",d:"4 أسابيع – يومان أسبوعيًا (8 ساعات)",p:35,cert:false,note:SCHOOL_NOTE,ig:""},
+ {id:"s-cyber",cat:"school",t:"الأمن السيبراني للناشئين",en:"",aud:"ما بعد الأساسي (الصفوف 11–12)",d:"أسبوعان – يومان أسبوعيًا (4 ساعات)",p:35,cert:false,note:SCHOOL_NOTE,ig:""},
+ {id:"ceh",cat:"cyber",t:"أساسيات الجاهزية السيبرانية",en:"CEH",by:"أ. محمد العبري | أ. مصطفى اللواتي",d:"أسبوعان – 30 ساعة",p:165,ig:"https://www.instagram.com/p/DgDVNyaDZsm/"},
+ {id:"ccna",cat:"cyber",t:"الشبكات المتقدمة",en:"CCNA",by:"أ. محمد العبري | أ. مصطفى اللواتي",d:"أسبوعان",p:390,ig:"https://www.instagram.com/p/DgDVQDdiABU/"},
+ {id:"def",cat:"cyber",t:"الدفاع السيبراني",en:"Cyber Defense",by:"أ. محمد العبري | أ. مصطفى اللواتي",d:"أسبوعان",p:420,ig:"https://www.instagram.com/p/DgDVUfRiIL8/"},
+ {id:"atk",cat:"cyber",t:"الهجوم السيبراني",en:"Cyber Attack",by:"أ. محمد العبري | أ. مصطفى اللواتي",d:"أسبوعان",p:420,ig:"https://www.instagram.com/p/DgDVY1PiNi7/"},
+ {id:"fiber",cat:"cyber",t:"أساسيات الاتصالات والنطاقات والألياف الضوئية",en:"",by:"م. شروق البطاشي",d:"30 ساعة",p:135,ig:"https://www.instagram.com/p/DgDVdaPkQXG/"},
+ {id:"copilot",cat:"ai",t:"الذكاء الاصطناعي لتعزيز الإنتاجية",en:"Microsoft 365 Copilot",by:"أ. إيمان الدرعي – مدرب معتمد في تطبيقات الذكاء الاصطناعي",d:"30 ساعة",p:106,ig:"https://www.instagram.com/p/DgExk9tiJd9/"},
+ {id:"games",cat:"ai",t:"تصميم الألعاب التعليمية التفاعلية باستخدام الذكاء الاصطناعي",en:"",by:"أ. المعلا الدغيشي – خبير أدوات ذكاء اصطناعي",d:"أسبوع",p:65,ig:"https://www.instagram.com/p/DgEwV_2Dar1/"},
+ {id:"ill-arch",cat:"design",t:"إتقان Illustrator: المسار المعماري",en:"",by:"م. إيمان الوشاحي",d:"30 ساعة",p:190,ig:"https://www.instagram.com/p/DgDVkaPDfOK/"},
+ {id:"ill-corp",cat:"design",t:"إتقان Illustrator: المسار المؤسسي والإعلامي",en:"",by:"م. إيمان الوشاحي",d:"30 ساعة",p:190,ig:"https://www.instagram.com/p/DgDVnMOjPmQ/"},
+ {id:"time",cat:"dev",t:"إدارة الوقت والتخطيط الفعّال",en:"",by:"أ. أحمد السعدي",d:"16 ساعة",p:106,ig:"https://www.instagram.com/p/DgEwOVYAo2A/"},
+ {id:"stress",cat:"dev",t:"إدارة الضغوطات والتوازن النفسي",en:"",by:"أ. يحيى الغطريفي",d:"8 ساعات",p:65,ig:"https://www.instagram.com/p/DgEwR-KDbI9/"},
+ {id:"secretary",cat:"dev",t:"مهارات السكرتارية التنفيذية والتنسيق بين الإدارات",en:"",by:"أ. نجلاء السعدون – ماجستير إدارة الموارد البشرية",d:"30 ساعة",p:105,ig:"https://www.instagram.com/p/DgcG4BgkZq7/"},
+ {id:"meetings",cat:"dev",t:"إدارة الاجتماعات من التحضير إلى متابعة تنفيذ القرارات",en:"",by:"أ. نجلاء السعدون – ماجستير إدارة الموارد البشرية",d:"30 ساعة",p:105,ig:"https://www.instagram.com/p/DgcG7SkjvKu/"},
+ {id:"pc-basics",cat:"basics",t:"أساسيات الحاسب الآلي والمهارات الرقمية",en:"",by:"",d:"ديسمبر 2026",p:55,cert:false,note:"بسعر مدعوم من إدارة المعهد",ig:"https://www.instagram.com/p/DghdBcaEVZk/"},
+ {id:"ai-basics",cat:"basics",t:"أساسيات الذكاء الاصطناعي للحياة والعمل",en:"",by:"",d:"ديسمبر 2026",p:55,cert:false,note:"بسعر مدعوم من إدارة المعهد",ig:"https://www.instagram.com/p/DghdEAmDgai/"},
+ {id:"english-basics",cat:"basics",t:"اللغة الإنجليزية للحياة والعمل",en:"",by:"",d:"ديسمبر 2026",p:55,cert:false,note:"بسعر مدعوم من إدارة المعهد",ig:"https://www.instagram.com/p/DghdHsNkdl6/"}
+];
+const $ = s => document.querySelector(s);
+const grid = $("#grid"), sel = $("#course");
+
+// filters
+let active = "all";
+function renderFilters(){
+  const f = $("#filters"); f.innerHTML = "";
+  [["all","الكل",COURSES.length], ...Object.entries(CATS).map(([k,v])=>[k,v,COURSES.filter(c=>c.cat===k).length])].forEach(([k,v,n])=>{
+    const b=document.createElement("button"); b.type="button"; b.innerHTML=`${v} <span>${n}</span>`;
+    b.setAttribute("aria-pressed", k===active); b.onclick=()=>{active=k;renderFilters();renderGrid();}; f.appendChild(b);
+  });
+}
+function renderGrid(){
+  grid.innerHTML="";
+  COURSES.filter(c=>active==="all"||c.cat===active).forEach(c=>{
+    const el=document.createElement("article"); el.className="course";
+    el.innerHTML=`<span class="tag">${CATS[c.cat]}</span>
+      <h3>${c.t}${c.en?`<small>${c.en}</small>`:""}</h3>
+      ${c.aud?`<p class="by">الفئة: ${c.aud}</p>`:c.by?`<p class="by">تقديم: ${c.by}</p>`:`<p class="by">دورة تأسيسية – مستوى تمهيدي دون اشتراط خبرة سابقة</p>`}
+      <div class="meta"><span>⏳ ${c.d}</span>${c.cert===false?"":"<span>شهادة معتمدة</span>"}</div>
+      <div class="foot"><div class="price">${c.p} <small>ر.ع</small>${c.note?`<small style="display:block;font-size:.75rem;margin-top:4px;color:var(--gold-text)">${c.note}</small>`:""}</div>
+      <div class="actions">${c.ig?`<a class="ig" href="${c.ig}" target="_blank" rel="noopener">الإعلان</a>`:""}
+      <button class="btn btn-yellow" type="button">سجّل</button></div></div>`;
+    el.querySelector("button").onclick=()=>pickCourse(c.id);
+    grid.appendChild(el);
+  });
+}
+function pickCourse(id){sel.value=id;updateSummary();$("#register").scrollIntoView();setTimeout(()=>$("#name").focus({preventScroll:true}),400);}
+// ads space
+const rail=$("#adrail");
+rail.innerHTML=COURSES.filter(c=>c.cat==="school").map(c=>`<article class="ad"><span class="aud">${c.aud}</span><h3>${c.t}</h3><p>${c.d}</p><p>${c.note}</p><div class="row"><div class="price">${c.p} <small>ر.ع</small></div><button class="btn btn-yellow" type="button" data-id="${c.id}">سجّل</button></div></article>`).join("");
+rail.querySelectorAll("button[data-id]").forEach(b=>b.onclick=()=>pickCourse(b.dataset.id));
+const step=()=>Math.min(320,rail.clientWidth*0.85);
+$("#adnext").onclick=()=>rail.scrollBy({left:-step(),behavior:"smooth"});
+$("#adprev").onclick=()=>rail.scrollBy({left:step(),behavior:"smooth"});
+rail.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")rail.scrollBy({left:-step()});if(e.key==="ArrowRight")rail.scrollBy({left:step()});});
+rail.tabIndex=0;
+// select options grouped
+sel.innerHTML='<option value="">اختر الدورة</option>'+Object.entries(CATS).map(([k,v])=>`<optgroup label="${v}">`+COURSES.filter(c=>c.cat===k).map(c=>`<option value="${c.id}">${c.t}${c.aud?` – ${c.aud}`:c.en?` (${c.en})`:""} – ${c.p} ر.ع</option>`).join("")+"</optgroup>").join("");
+
+function typeVal(){return document.querySelector('input[name="type"]:checked').value}
+function isSchool(c){return !!c&&c.cat==="school"}
+function bundle(c){return isSchool(c)&&c.three&&$("#period").value!=="single"}
+function priceOf(c){return bundle(c)?105:c.p}
+function updateSummary(){
+  const c=COURSES.find(x=>x.id===sel.value), t=typeVal(), sc=isSchool(c);
+  ["#f-grade","#f-guardian"].forEach(s=>$(s).hidden=!sc);
+  $("#f-period").hidden=!(sc&&c.three);
+  const bs=$("#branch"); [...bs.options].forEach(o=>{o.disabled=!!(c&&c.only&&o.value&&o.value!==c.only)}); if(c&&c.only) bs.value=c.only;
+  $("#name-l").textContent=sc?"اسم الطالب":"الاسم الكامل";
+  $("#phone-l").textContent=sc?"رقم هاتف ولي الأمر":"رقم الهاتف";
+  $("#s-course").textContent=c?(bundle(c)?"البرامج الثلاثة: القواعد وبناء المحادثة، اللغة العربية، الذكاء الاصطناعي":c.t):"لم تُختر بعد";
+  $("#s-dur").textContent=c?(bundle(c)?($("#period").value==="am"?"الفترة الصباحية 9–12":"الفترة المسائية 5–8"):c.d):"—";
+  $("#s-price").textContent=c?(t==="فردي"?`${priceOf(c)} ر.ع`:`${priceOf(c)} ر.ع قبل الخصم`):"—";
+  $("#s-type").textContent=t;
+  $("#f-count").hidden = t==="فردي";
+  $("#f-org").hidden = t==="فردي";
+}
+sel.addEventListener("change",updateSummary);
+$("#period").addEventListener("change",updateSummary);
+document.querySelectorAll('input[name="type"]').forEach(r=>r.addEventListener("change",updateSummary));
+document.querySelectorAll('[data-type="group"]').forEach(a=>a.addEventListener("click",()=>{$("#t-grp").checked=true;updateSummary();}));
+
+// الحفظ في جدول Google يتم في الخلفية دون حساب Google ودون فتح صفحة منه، ثم يفتح واتساب مباشرة
+let pending="", saved="";
+function saveBooking(){
+  if(!pending||pending===saved) return;
+  const url=pending; saved=url;
+  fetch(url,{mode:"no-cors",credentials:"omit",cache:"no-store",keepalive:true})
+    .catch(()=>{ if(saved===url) saved=""; });
+}
+["click","auxclick"].forEach(t=>$("#walink").addEventListener(t,saveBooking));
+$("#copymsg").addEventListener("click",saveBooking);
+
+function setErr(id,msg){$("#e-"+id).textContent=msg||""}
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("#name").value.trim(), phone=$("#phone").value.replace(/[^\d+]/g,""), c=COURSES.find(x=>x.id===sel.value), w=$("#wilaya").value;
+  let ok=true;
+  setErr("course",c?"":"اختر الدورة التي تريد التسجيل فيها."); if(!c) ok=false;
+  setErr("name",name.length>=3?"":"اكتب اسمك الكامل."); if(name.length<3) ok=false;
+  const digits=phone.replace(/\D/g,"");
+  setErr("phone",digits.length>=8?"":"اكتب رقم هاتف من 8 أرقام على الأقل."); if(digits.length<8) ok=false;
+  setErr("wilaya",w?"":"اختر الولاية."); if(!w) ok=false;
+  const sc=isSchool(c), br=$("#branch").value, gr=$("#grade").value, gu=$("#guardian").value.trim();
+  setErr("branch",br?"":"اختر مكان انعقاد الدورة."); if(!br) ok=false;
+  setErr("grade",!sc||gr?"":"اختر الصف الدراسي."); if(sc&&!gr) ok=false;
+  setErr("guardian",!sc||gu.length>=3?"":"اكتب اسم ولي الأمر."); if(sc&&gu.length<3) ok=false;
+  if(!ok){ const first=[...document.querySelectorAll(".err")].find(x=>x.textContent); first&&first.previousElementSibling.focus(); return; }
+  const t=typeVal(), lines=[
+    "السلام عليكم، أرغب بالتسجيل في دورة لدى معهد مسقط للعلوم الإدارية:",
+    bundle(c)?`البرامج: القواعد وبناء المحادثة + اللغة العربية + الذكاء الاصطناعي (${$("#period").value==="am"?"الفترة الصباحية 9–12":"الفترة المسائية 5–8"})`:`الدورة: ${c.t}${c.en?` (${c.en})`:""}`,
+    `الرسوم المعلنة: ${priceOf(c)} ر.ع`,
+    sc?`اسم الطالب: ${name}`:`الاسم: ${name}`,
+    sc?`الصف: ${gr}`:null,
+    sc?`ولي الأمر: ${gu}`:null,
+    `مكان الانعقاد: ${br}`,
+    `الهاتف: ${phone}`,
+    $("#email").value.trim()?`البريد: ${$("#email").value.trim()}`:null,
+    `الولاية: ${w}`,
+    `نوع التسجيل: ${t}`,
+    t!=="فردي"?`عدد المشاركين: ${$("#count").value||"-"}`:null,
+    t!=="فردي"&&$("#org").value.trim()?`الجهة: ${$("#org").value.trim()}`:null,
+    $("#notes").value.trim()?`ملاحظات: ${$("#notes").value.trim()}`:null,
+    "أرجو إرسال بيانات التحويل. شكرًا."
+  ].filter(Boolean);
+  const text=lines.join("\n");
+  $("#msg").textContent=text;
+  const params=new URLSearchParams({course:bundle(c)?"البرامج الثلاثة لطلاب المدارس":c.t+(c.en?` (${c.en})`:""),price:String(priceOf(c)),branch:br,grade:sc?gr:"",guardian:sc?gu:"",period:bundle(c)?$("#period").value:"",name,phone,email:$("#email").value.trim(),wilaya:w,type:t,count:t!=="فردي"?$("#count").value:"",org:$("#org").value.trim(),notes:$("#notes").value.trim(),msg:text});
+  if(!sc) params.set("notes",[`مكان الانعقاد: ${br}`,$("#notes").value.trim()].filter(Boolean).join(" | "));
+  const api=sc?SCHOOL_SHEET_URL:SHEET_URL, wa=sc?WA_SCHOOL:WA;
+  $("#wanum").textContent=wa.slice(3);
+  $("#walink").href=`https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
+  params.set("msg","-");
+  pending=`${api}?${params}`;
+  $("#done").hidden=false; $("#done").scrollIntoView({block:"center"}); $("#walink").focus({preventScroll:true});
+});
+$("#edit").onclick=()=>{$("#done").hidden=true;$("#name").focus();};
+function copy(text,btn){
+  const done=()=>{const o=btn.textContent;btn.textContent="تم النسخ";setTimeout(()=>btn.textContent=o,1600)};
+  try{navigator.clipboard.writeText(text).then(done).catch(()=>fallback())}catch(_){fallback()}
+  function fallback(){const r=document.createRange();r.selectNodeContents($("#msg").textContent&&btn.id==="copymsg"?$("#msg"):btn.parentElement.querySelector("b"));const s=getSelection();s.removeAllRanges();s.addRange(r);}
+}
+$("#copymsg").onclick=e=>copy($("#msg").textContent,e.currentTarget);
+document.querySelectorAll("[data-num]").forEach(b=>b.onclick=()=>copy(b.dataset.num,b));
+
+renderFilters(); renderGrid(); updateSummary();
+</script>
+
+</body></html>
